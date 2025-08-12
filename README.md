@@ -41,17 +41,21 @@ npm start
 # example requests:
 # Health check
 curl localhost:8080/health
+# → {"ok":true}
 
 # Set key
 curl -X POST localhost:8080/cache \
   -H 'content-type: application/json' \
   -d '{"key":"foo","value":{"bar":1},"ttlMs":3000}'
+# → {"ok":true}
 
 # Get key
 curl localhost:8080/cache/foo
+# → {"key":"foo","value":{"bar":1}}
 
 # View stats
 curl localhost:8080/stats
+# → {"size":1,"capacity":1000,"hits":1,"misses":0,"evictions":0,"defaultTtlMs":0,"sweepMs":1000}
 
 ---
 
